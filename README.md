@@ -10,15 +10,16 @@ Thresholds follow World Health Organization (WHO) drinking-water quality guideli
 - **Storage Volume:** Cubic meters (`m³`) and percentage fill (`%`)
 - **Flow Rate:** Liters per minute (`L/min`)
 
-## Project Structure
-- `index.html` — Dashboard layout and telemetry cards
-- `style.css` — Responsive styling and safety status indicators
-- `app.js` — JavaScript sensor simulation, WHO threshold checks, and live updates
+## Dashboard
+The responsive dashboard summarizes rainwater collection, tank capacity, rainfall, and simulated water-quality readings. It includes a 24-hour flow chart, storage visualization, and recent system activity. Sensor readings are illustrative demo data; the dashboard is not connected to live campus hardware.
 
-## How to Run
-1. Clone this repository:
+## Run locally
+Clone this repository:
    ```bash
    git clone https://github.com/amanuelfan/aastu-rainwater-harvesting-dashboard.git
    cd aastu-rainwater-harvesting-dashboard
    ```
-2. Open `index.html` in your browser, or serve the project locally with a static server.
+Open `index.html` in a browser, or serve the repository root with any static web server.
+
+## Deployment
+The GitHub Actions workflow in `.github/workflows/pages.yml` publishes the static site to GitHub Pages when changes are pushed to `main`. It can also be started manually from the repository's Actions tab. The repository must allow GitHub Actions to deploy Pages.

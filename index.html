@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Monitor rainwater collection, storage, filtration, and drinking-water quality at AASTU."
+    />
+    <meta name="theme-color" content="#f5f8f7" />
+    <title>Water systems dashboard | AASTU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#overview" aria-label="AASTU Water Systems home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 3C12 9 7 14.4 7 20a9 9 0 0 0 18 0c0-5.6-5-11-9-17Z" fill="currentColor" />
+              <path d="M11 20a5 5 0 0 0 5 5" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">AASTU<span>WATER SYSTEMS</span></span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="navigation">
+          <a class="nav-link active" href="#overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2" /><rect x="13" y="3" width="8" height="5" rx="2" /><rect x="13" y="10" width="8" height="11" rx="2" /><rect x="3" y="13" width="8" height="8" rx="2" /></svg>
+            Overview
+          </a>
+          <a class="nav-link" href="#water-quality">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5S5 11 5 15a7 7 0 0 0 14 0c0-4-7-11.5-7-11.5Z" /><path d="M9 16a3 3 0 0 0 3 3" /></svg>
+            Water quality
+          </a>
+          <a class="nav-link" href="#activity">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7" /></svg>
+            Activity
+          </a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="site-card">
+          <div class="site-card-top">
+            <span class="site-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3V10Z" /><path d="M9 20v-6h6v6" /></svg>
+            </span>
+            <span class="site-status"><span class="status-dot"></span> System online</span>
+          </div>
+          <strong>AASTU main campus</strong>
+          <span class="site-location">Addis Ababa, Ethiopia</span>
+          <div class="site-divider"></div>
+          <span class="demo-note"><span class="demo-dot"></span> Demo sensor data</span>
+        </div>
+        <div class="sidebar-footer">
+          <span class="avatar" aria-hidden="true">A</span>
+          <span class="footer-user"><strong>Facilities team</strong><span>Campus operations</span></span>
+          <span class="footer-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main id="overview" class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>AASTU</span><span class="crumb-slash">/</span><strong>Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="updated-label"><span class="status-dot"></span><span id="updated-at">Updated just now</span></span>
+            <button id="refresh-button" class="icon-button" type="button" aria-label="Refresh dashboard data" title="Refresh dashboard data">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5" /><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2" /></svg>
+            </button>
+            <button class="date-button" type="button" aria-label="Showing the last 24 hours">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
+              Last 24 hours
+              <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="page-heading" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">CAMPUS WATER MANAGEMENT</p>
+            <h1 id="page-title">Water systems overview</h1>
+            <p class="page-subtitle">A clear view of your rainwater, storage, and water quality.</p>
+          </div>
+          <div class="heading-weather">
+            <span class="weather-icon" aria-hidden="true">☀</span>
+            <span><strong>22°</strong><small>Partly cloudy</small></span>
+            <span class="weather-divider"></span>
+            <span><strong>38%</strong><small>Rain chance</small></span>
+          </div>
+        </section>
+
+        <section class="metrics-grid" aria-label="Water system summary">
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-label">Rainwater collected</span><span class="metric-icon aqua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5S5 11 5 15a7 7 0 0 0 14 0c0-4-7-11.5-7-11.5Z" /><path d="M9 16a3 3 0 0 0 3 3" /></svg></span></div>
+            <div class="metric-value"><span id="collected-value">1,284</span><span class="metric-unit">L</span></div>
+            <div class="metric-foot"><span class="trend positive"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 4-4 3 3 3-4" /><path d="M9 5h4v4" /></svg> 12.8%</span><span>vs. yesterday</span></div>
+            <div class="mini-chart collected-chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-label">Tank capacity</span><span class="metric-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 5V3h8v2M5 10h14" /><path d="M8 15h.01M12 15h.01M16 15h.01" /></svg></span></div>
+            <div class="metric-value"><span id="capacity-value">72</span><span class="metric-unit">%</span></div>
+            <div class="metric-foot"><span class="trend neutral">8,640 L</span><span>of 12,000 L total</span></div>
+            <div class="capacity-track"><span id="capacity-bar"></span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-head"><span class="metric-label">Rainfall today</span><span class="metric-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 18 12a3 3 0 0 1-.5 6H7Z" /><path d="m9 20-1 2m6-2-1 2m6-2-1 2" /></svg></span></div>
+            <div class="metric-value"><span id="rainfall-value">12.8</span><span class="metric-unit">mm</span></div>
+            <div class="metric-foot"><span class="trend positive"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 4-4 3 3 3-4" /><path d="M9 5h4v4" /></svg> 4.2 mm</span><span>since 6:00 AM</span></div>
+            <div class="mini-chart rainfall-chart" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+          <article class="metric-card quality-summary">
+            <div class="metric-head"><span class="metric-label">Water quality</span><span class="metric-icon green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z" /><path d="m8.5 12 2.2 2.2 4.8-4.8" /></svg></span></div>
+            <div class="quality-value"><span class="quality-check" aria-hidden="true">✓</span><span>Safe</span></div>
+            <div class="metric-foot"><span>All readings within</span><strong>WHO guidelines</strong></div>
+            <div class="quality-indicator"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel chart-panel" aria-labelledby="water-flow-title">
+            <div class="panel-heading">
+              <div><h2 id="water-flow-title">Water flow</h2><p>Collection and usage over the last 24 hours</p></div>
+              <div class="chart-legend"><span><i class="legend-dot collected"></i> Collected</span><span><i class="legend-dot used"></i> Used</span></div>
+            </div>
+            <div class="chart-total"><strong>1,284 <span>L</span></strong><span class="chart-total-note"><span class="trend positive">+12.8%</span> vs. previous day</span></div>
+            <div class="chart-wrap">
+              <div class="y-axis" aria-hidden="true"><span>400 L</span><span>300 L</span><span>200 L</span><span>100 L</span><span>0 L</span></div>
+              <svg id="flow-chart" class="flow-chart" viewBox="0 0 720 210" role="img" aria-label="Water collected and used during the last 24 hours">
+                <defs>
+                  <linearGradient id="collected-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#1ba68a" stop-opacity=".2" /><stop offset="100%" stop-color="#1ba68a" stop-opacity="0" /></linearGradient>
+                  <linearGradient id="used-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#8798e8" stop-opacity=".14" /><stop offset="100%" stop-color="#8798e8" stop-opacity="0" /></linearGradient>
+                </defs>
+                <g class="chart-grid-lines"><path d="M0 10H720M0 55H720M0 100H720M0 145H720M0 190H720" /></g>
+                <path id="collected-area" class="chart-area collected-area"></path>
+                <path id="used-area" class="chart-area used-area"></path>
+                <path id="collected-line" class="chart-line collected-line"></path>
+                <path id="used-line" class="chart-line used-line"></path>
+                <circle id="chart-focus" r="5" class="chart-focus"></circle>
+              </svg>
+            </div>
+            <div class="x-axis" aria-hidden="true"><span>6 AM</span><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>6 PM</span><span>9 PM</span><span>12 AM</span><span>3 AM</span><span>6 AM</span></div>
+          </article>
+
+          <article class="panel tank-panel" aria-labelledby="tank-title">
+            <div class="panel-heading">
+              <div><h2 id="tank-title">Storage tank</h2><p>Primary collection tank</p></div>
+              <button class="more-button" type="button" aria-label="More storage tank options">···</button>
+            </div>
+            <div class="tank-visual">
+              <svg viewBox="0 0 180 180" role="img" aria-label="Storage tank is 72 percent full">
+                <circle class="tank-ring-bg" cx="90" cy="90" r="70" />
+                <circle id="tank-ring" class="tank-ring" cx="90" cy="90" r="70" />
+              </svg>
+              <div class="tank-center"><strong><span id="tank-percent">72</span><small>%</small></strong><span>CAPACITY</span></div>
+            </div>
+            <div class="tank-volume"><strong id="tank-litres">8,640</strong><span>litres stored</span></div>
+            <div class="tank-meta"><span><i class="legend-dot collected"></i>Current level</span><strong>8,640 L</strong></div>
+            <div class="tank-meta"><span><i class="tank-dot"></i>Available space</span><strong>3,360 L</strong></div>
+            <div class="tank-foot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" /></svg> Room for more collection</div>
+          </article>
+
+          <article id="water-quality" class="panel quality-panel" aria-labelledby="quality-title">
+            <div class="panel-heading">
+              <div><h2 id="quality-title">Water quality</h2><p>Latest filtration readings</p></div>
+              <span class="safe-badge"><span></span> All clear</span>
+            </div>
+            <div class="quality-list">
+              <div class="quality-row">
+                <span class="quality-symbol ph-symbol">pH</span>
+                <div class="quality-info"><div class="quality-name"><strong>pH level</strong><span>Safe range 6.5–8.5</span></div><div class="quality-track"><span style="width: 57%"></span><i style="left:57%"></i></div></div>
+                <span class="reading-value">7.2</span><span class="reading-status">Normal</span>
+              </div>
+              <div class="quality-row">
+                <span class="quality-symbol turbidity-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5S5 11 5 15a7 7 0 0 0 14 0c0-4-7-11.5-7-11.5Z" /><path d="M9 16a3 3 0 0 0 3 3" /></svg></span>
+                <div class="quality-info"><div class="quality-name"><strong>Turbidity</strong><span>Ideal ≤ 1.0 NTU</span></div><div class="quality-track"><span style="width: 22%"></span><i style="left:22%"></i></div></div>
+                <span class="reading-value">0.6 <small>NTU</small></span><span class="reading-status">Clear</span>
+              </div>
+              <div class="quality-row">
+                <span class="quality-symbol tds-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 8v8m-3-5h6" /></svg></span>
+                <div class="quality-info"><div class="quality-name"><strong>Dissolved solids</strong><span>Optimal &lt; 600 mg/L</span></div><div class="quality-track"><span style="width: 38%"></span><i style="left:38%"></i></div></div>
+                <span class="reading-value">228 <small>mg/L</small></span><span class="reading-status">Optimal</span>
+              </div>
+            </div>
+            <div class="quality-footnote"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 7v4m0-6h.01" /></svg> Based on WHO drinking-water quality guidelines</div>
+          </article>
+
+          <article id="activity" class="panel activity-panel" aria-labelledby="activity-title">
+            <div class="panel-heading">
+              <div><h2 id="activity-title">Recent activity</h2><p>System updates and alerts</p></div>
+              <a class="view-all" href="#activity">View all <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="activity-list">
+              <div class="activity-item"><span class="activity-icon rain-activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 18 11a3 3 0 0 1-.5 6H7Z" /><path d="m9 19-1 2m6-2-1 2" /></svg></span><div class="activity-copy"><strong>Rainfall detected</strong><span>Collection increased by 320 L</span></div><time>10:42 AM</time></div>
+              <div class="activity-item"><span class="activity-icon quality-activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg></span><div class="activity-copy"><strong>Quality check passed</strong><span>All readings within safe limits</span></div><time>9:15 AM</time></div>
+              <div class="activity-item"><span class="activity-icon filter-activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z" /></svg></span><div class="activity-copy"><strong>Filter operating normally</strong><span>Flow rate steady at 18 L/min</span></div><time>8:30 AM</time></div>
+              <div class="activity-item"><span class="activity-icon tank-activity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14" /></svg></span><div class="activity-copy"><strong>Tank level updated</strong><span>Storage capacity reached 72%</span></div><time>8:00 AM</time></div>
+            </div>
+          </article>
+        </section>
+        <footer class="page-footer"><span>AASTU Rainwater Harvesting &amp; Clean Water System</span><span>Readings shown are simulated for demonstration</span></footer>
+      </main>
+    </div>
+  </body>
+</html>
