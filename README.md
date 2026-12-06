@@ -1,24 +1,33 @@
-# AASTU Rainwater Harvesting & Clean Water Dashboard
+# AASTU Rainwater Harvesting Dashboard
 
-A public JavaScript web dashboard for monitoring rooftop rainwater collection, filtration performance, storage tank capacity, and potable water quality at Addis Ababa Science and Technology University (AASTU).
+A responsive demonstration dashboard for rainwater collection, storage, and water-quality indicators at Addis Ababa Science and Technology University (AASTU).
 
-## Water Quality & System Standards
-Thresholds follow World Health Organization (WHO) drinking-water quality guidelines:
-- **pH:** `6.5 – 8.5` (safe neutral range)
-- **Turbidity:** `≤ 1.0 NTU` ideal (`< 5.0 NTU` maximum acceptable after filtration)
-- **Total Dissolved Solids (TDS):** `< 600 mg/L` optimal palatability (`< 1000 mg/L` upper limit)
-- **Storage Volume:** Cubic meters (`m³`) and percentage fill (`%`)
-- **Flow Rate:** Liters per minute (`L/min`)
+## Run locally
 
-## Project Structure
-- `index.html` — Dashboard layout and telemetry cards
-- `style.css` — Responsive styling and safety status indicators
-- `app.js` — JavaScript sensor simulation, WHO threshold checks, and live updates
+The project is static and has no build step or package dependencies. Open `index.html` in a browser, or serve the repository root with any static web server, for example:
 
-## How to Run
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/amanuelfan/aastu-rainwater-harvesting-dashboard.git
-   cd aastu-rainwater-harvesting-dashboard
-   ```
-2. Open `index.html` in your browser, or serve the project locally with a static server.
+```sh
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+## Dashboard readings
+
+The current interface uses simulated readings, not connected sensors. Values update automatically every 15 seconds; use the refresh button to generate a new sample. The configured ranges are informational display references:
+
+- **pH:** 6.5–8.5, with a narrower monitor band near the edges.
+- **Turbidity:** below 1 NTU is the display target; 5 NTU triggers an attention state.
+- **Total dissolved solids (TDS):** 600 mg/L is used as a palatability monitor threshold and 1,000 mg/L as an upper display reference; TDS is not presented as a health-based guideline.
+
+These indicators cannot determine whether water is potable. Do not use the demonstration values to make treatment, health, or drinking-water decisions.
+
+## Project files
+
+- `index.html` — dashboard structure and accessible labels.
+- `style.css` — responsive layout and visual system.
+- `app.js` — simulated readings and status indicators.
+
+## Deployment
+
+No hosting provider or deployment workflow is configured in this repository. Choose and configure a static hosting provider before deploying; the dashboard itself requires only the three static files above.
